@@ -91,20 +91,21 @@ export default function Home() {
   const tag = <span className="inline-block rounded-full px-5 py-1.5 text-sm font-bold" style={{ background: color, color: light ? "#17141a" : "#fff" }}>LIKE {door}</span>;
   const card = "rounded-3xl bg-[#f6f2ee] p-6";
   const pill = "rounded-full bg-[#e7e3e0] px-5 py-2 text-sm font-semibold cursor-pointer hover:bg-[#dbd6d2]";
-  const steps = [["🚪", "Pick a door", "Choose the door that fits your vibe."], ["👯", "Get matched", "We’ll match you with another Ruby who picked the same door."], ["💬", "Chat", "Enjoy a private chat. Leave anytime."]];
+  const steps = [["Pick a door", "Choose the door that fits your vibe."], ["Get matched", "We’ll match you with another Ruby who picked the same door."], ["Chat", "Enjoy a private chat. Leave anytime."]];
+  const ink = light ? "#17141a" : "#fff";
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-10" style={{ fontFamily: "Inter, Helvetica, Arial, sans-serif" }}>
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">JENNIE BIRTHDAY CHAT 🎂</h1>
-      <p role="alert" className="min-h-6 text-sm text-red-700">{error}</p>
+    <main className={room ? "mx-auto flex h-dvh max-w-3xl flex-col px-3 py-2" : "mx-auto max-w-5xl px-4 py-4 sm:py-10"}>
+      <h1 className={room ? "text-left text-xs font-bold text-stone-500" : "text-2xl font-extrabold tracking-tight sm:text-4xl"}>JENNIE BIRTHDAY CHAT</h1>
+      <p role="alert" className={room ? "text-sm text-red-700" : "min-h-6 text-sm text-red-700"}>{error}</p>
 
       {!door && (<>
-        <p className="mx-auto max-w-md text-lg text-stone-600">Pick a door and get matched with another Ruby who picked the same door.</p>
-        <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-9">
+        <p className="mx-auto max-w-md text-sm text-stone-600 sm:text-lg">Pick a door and get matched with another Ruby who picked the same door.</p>
+        <div className="mx-auto mt-4 grid max-w-[calc((100svh-230px)*0.72)] grid-cols-2 gap-4 sm:mt-10 sm:max-w-none sm:grid-cols-4 sm:gap-9">
           {DOORS.map(([name, c]) => (
-            <button key={name} aria-label={`Like ${name}`} className={`door aspect-21/29 cursor-pointer rounded-sm p-2.5 shadow-[0_8px_14px_-6px_#0006] transition hover:-translate-y-1 ${opening === name ? "open" : ""}`} style={{ background: c, filter: "saturate(1.05)" }}
-              onClick={() => { setOpening(name); setTimeout(() => go(name), 450); }}>
-              <span className="leaf relative block h-full text-2xl font-extrabold leading-tight text-white shadow-[0_0_0_2px_#0003] sm:text-3xl" style={{ background: c, textShadow: "0 1px 4px #0005" }}>
+            <button key={name} aria-label={`Like ${name}`} className={`door aspect-21/29 cursor-pointer rounded-sm p-1.5 sm:p-2.5 shadow-[0_8px_14px_-6px_#0006] transition hover:-translate-y-1 ${opening === name ? "open" : ""}`} style={{ background: c, filter: "saturate(1.05)" }}
+              onClick={() => { setOpening(name); go(name); }}>
+              <span className="leaf relative block h-full text-lg font-extrabold leading-tight text-white sm:text-3xl shadow-[0_0_0_2px_#0003]" style={{ background: c, textShadow: "0 1px 4px #0005" }}>
                 <span className="absolute inset-x-[13%] top-[7%] h-[46%] border-4 border-black/10 shadow-[inset_0_0_0_2px_#fff2]" />
                 <span className="absolute inset-x-[13%] bottom-[7%] h-[30%] border-4 border-black/10 shadow-[inset_0_0_0_2px_#fff2]" />
                 <span className="absolute inset-x-0 top-[18%]">LIKE<br />{name}</span>
@@ -117,20 +118,19 @@ export default function Home() {
         <div className="mt-12 grid gap-5 text-left md:grid-cols-2">
           <div className={card}>
             <h2 className="mb-4 text-center font-extrabold">HOW IT WORKS</h2>
-            {steps.map(([icon, title, desc], i) => (
+            {steps.map(([title, desc], i) => (
               <div key={title} className="mb-4 flex gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e7e3e0] text-xl">{icon}</span>
-                <p><b>{i + 1}. {title}</b><br /><span className="text-sm text-stone-600">{desc}</span></p>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e7e3e0] font-bold">{i + 1}</span>
+                <p><b>{title}</b><br /><span className="text-sm text-stone-600">{desc}</span></p>
               </div>
             ))}
           </div>
           <div className={card}>
             <h2 className="mb-4 text-center font-extrabold">STAY SAFE</h2>
             <ul className="list-disc space-y-3 pl-5 text-stone-700">
-              <li>Be kind and respectful.</li>
-              <li>Never share your name, school, address, phone, photos or social accounts.</li>
-              <li>Strangers may not be who they say they are.</li>
-              <li>Uncomfortable? Press Exit, or Report and block.</li>
+              <li>Be respectful.</li>
+              <li>The website won’t track or keep anything you say, however who you talk with might. so be careful to not share your personal information with others</li>
+              <li>Uncomfortable? Press Next, Skip or Exit anytime.</li>
             </ul>
           </div>
         </div>
@@ -146,30 +146,36 @@ export default function Home() {
       )}
 
       {room && (
-        <section className="mx-auto mt-4 max-w-md overflow-hidden rounded-3xl bg-[#f6f2ee] text-left">
+        <section className="mt-2 flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-3xl border-4 bg-[#f6f2ee] text-left" style={{ borderColor: color }}>
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-300 p-4">
-            <div>{tag}<p className="mt-1 text-xs text-stone-600">{ended ? "⚪ Disconnected" : "🟢 Connected"}</p></div>
+            <div>{tag}<p className="mt-1 text-xs text-stone-600">{ended ? "Disconnected" : "Connected"}</p></div>
             <div className="flex gap-2">
               <button className={pill} onClick={() => go(door)}>Next</button>
               <button className={pill} onClick={() => go(door)}>Skip</button>
               <button className={pill} onClick={() => go(null)}>Exit</button>
             </div>
           </div>
-          <div className="flex h-96 flex-col gap-2 overflow-y-auto p-4" aria-live="polite">
+          <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4" aria-live="polite">
             {messages.map((m) => (
-              <p key={m.id} className={`max-w-[80%] wrap-break-word rounded-2xl px-4 py-2 ${m.sender === me ? "self-end rounded-br-sm bg-[#3f2c78] text-white" : "self-start rounded-bl-sm bg-[#e7e3e0]"}`}>{m.body}</p>
+              <p key={m.id} className={`max-w-[80%] wrap-break-word rounded-2xl px-4 py-2 ${m.sender === me ? "self-end rounded-br-sm" : "self-start rounded-bl-sm bg-[#e7e3e0]"}`} style={m.sender === me ? { background: color, color: ink } : undefined}>{m.body}</p>
             ))}
             {ended && <p className="text-center text-sm text-stone-600">Your partner left the room.</p>}
             <div ref={bottom} />
           </div>
           <form onSubmit={send} className="flex gap-2 px-4">
             <input className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-2" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} disabled={ended} placeholder="Type a message…" aria-label="Message" />
-            <button aria-label="Send" className="h-11 w-11 shrink-0 cursor-pointer rounded-full bg-[#3f2c78] text-lg text-white disabled:opacity-40" disabled={ended}>➤</button>
+            <button aria-label="Send" className="shrink-0 cursor-pointer rounded-full px-5 font-semibold disabled:opacity-40" style={{ background: color, color: ink }} disabled={ended}>Send</button>
           </form>
           <div className="p-3 text-center">
             {!ended && <button className="cursor-pointer text-xs text-stone-500 underline" onClick={report}>Report and block</button>}
           </div>
         </section>
+      )}
+      {!door && (
+        <footer className="mt-10 text-xs text-stone-500">
+          <p>This website is 100% human made with no AI-generated code or content. It operates on a peer-to-peer basis, respects your privacy, and does not track, collect, or store your personal data. No unnecessary tracking, no hidden data collection. just a human-built experience.</p>
+          <p className="mt-2">Made by CIA</p>
+        </footer>
       )}
     </main>
   );

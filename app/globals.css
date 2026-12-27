@@ -1,6 +1,6 @@
 @import "tailwindcss";
-.door { perspective: 900px; }
+.door { perspective: 900px; touch-action: manipulation; }
 .leaf { transform-origin: left; transition: transform .45s; }
-.door:hover .leaf { transform: rotateY(-18deg); }
+@media (hover: hover) { .door:hover .leaf { transform: rotateY(-18deg); } }
 .door.open .leaf { transform: rotateY(-70deg); }
 @media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
