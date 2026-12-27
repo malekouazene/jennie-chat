@@ -1,7 +1,7 @@
-import { Inter } from "next/font/google";
+import { DM_Sans} from "next/font/google";
 import "./globals.css";
 
-const font = Inter({ subsets: ["latin"] });
+const font = DM_Sans({ subsets: ["latin"] });
 
 export const metadata = { title: "Jennie Birthday Chat" };
 export default function Layout({ children }) {
