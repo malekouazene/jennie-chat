@@ -96,7 +96,7 @@ export default function Home() {
 
   return (
     <main className={room ? "mx-auto flex h-dvh max-w-3xl flex-col px-3 py-2" : "mx-auto max-w-5xl px-4 py-4 sm:py-10"}>
-      <h1 className={room ? "text-left text-xs font-bold text-stone-500" : "text-2xl font-extrabold tracking-tight sm:text-4xl"}>JENNIE BIRTHDAY CHAT</h1>
+                <h1 className={room ? "text-left text-xs font-bold text-stone-500" : "text-2xl font-extrabold tracking-tight sm:text-4xl"}>JENNIE BIRTHDAY CHAT{room ? " made by CIA" : " 🎂"}</h1>
       <p role="alert" className={room ? "text-sm text-red-700" : "min-h-6 text-sm text-red-700"}>{error}</p>
 
       {!door && (<>
@@ -174,7 +174,9 @@ export default function Home() {
       {!door && (
         <footer className="mt-10 text-xs text-stone-500">
           <p>This website is 100% human made with no AI-generated code or content. It operates on a peer-to-peer basis, respects your privacy, and does not track, collect, or store your personal data. No unnecessary tracking, no hidden data collection. just a human-built experience.</p>
-          <p className="mt-2">Made by CIA</p>
+         <p className="mt-2">
+            <a href="https://x.com/genius9n?s=11" target="_blank" rel="noopener noreferrer" className="underline">Made by CIA</a>
+          </p>
         </footer>
       )}
     </main>
