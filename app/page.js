@@ -129,7 +129,7 @@ export default function Home() {
             <h2 className="mb-4 text-center font-extrabold">STAY SAFE</h2>
             <ul className="list-disc space-y-3 pl-5 text-stone-700">
               <li>Be respectful.</li>
-              <li>The website won’t track or keep anything you say, however who you talk with might. so be careful to not share your personal information with others</li>
+              <li>The website does not collect, track, or store anything you share. However, the person you’re chatting with may do so, so avoid sharing any personal information.</li>
               <li>Uncomfortable? Press Next, Skip or Exit anytime.</li>
             </ul>
           </div>
