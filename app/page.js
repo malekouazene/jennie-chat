@@ -146,28 +146,31 @@ export default function Home() {
       )}
 
       {room && (
-        <section className="mt-2 flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-3xl border-4 bg-[#f6f2ee] text-left" style={{ borderColor: color }}>
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-300 p-4">
-            <div>{tag}<p className="mt-1 text-xs text-stone-600">{ended ? "Disconnected" : "Connected"}</p></div>
-            <div className="flex gap-2">
-              <button className={pill} onClick={() => go(door)}>Next</button>
-              <button className={pill} onClick={() => go(door)}>Skip</button>
-              <button className={pill} onClick={() => go(null)}>Exit</button>
+        <section className="mt-1 flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border-2 bg-[#f6f2ee] text-left text-sm" style={{ borderColor: color }}>
+          <div className="flex items-center justify-between gap-2 border-b border-stone-300 px-3 py-2">
+            <div>
+              <span className="inline-block rounded-full px-3 py-0.5 text-xs font-bold" style={{ background: color, color: ink }}>LIKE {door}</span>
+              <p className="text-[11px] text-stone-600">{ended ? "Disconnected" : "Connected"}</p>
+            </div>
+            <div className="flex gap-1.5">
+              {[["Next", door], ["Skip", door], ["Exit", null]].map(([label, to]) => (
+                <button key={label} className="cursor-pointer rounded-full bg-[#e7e3e0] px-3 py-1 text-xs font-semibold" onClick={() => go(to)}>{label}</button>
+              ))}
             </div>
           </div>
-          <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4" aria-live="polite">
+          <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto p-3" aria-live="polite">
             {messages.map((m) => (
-              <p key={m.id} className={`max-w-[80%] wrap-break-word rounded-2xl px-4 py-2 ${m.sender === me ? "self-end rounded-br-sm" : "self-start rounded-bl-sm bg-[#e7e3e0]"}`} style={m.sender === me ? { background: color, color: ink } : undefined}>{m.body}</p>
+              <p key={m.id} className={`max-w-[80%] wrap-break-word rounded-2xl px-3 py-1.5 ${m.sender === me ? "self-end rounded-br-sm" : "self-start rounded-bl-sm bg-[#e7e3e0]"}`} style={m.sender === me ? { background: color, color: ink } : undefined}>{m.body}</p>
             ))}
-            {ended && <p className="text-center text-sm text-stone-600">Your partner left the room.</p>}
+            {ended && <p className="text-center text-xs text-stone-600">Your partner left the room.</p>}
             <div ref={bottom} />
           </div>
-          <form onSubmit={send} className="flex gap-2 px-4">
-            <input className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-4 py-2" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} disabled={ended} placeholder="Type a message…" aria-label="Message" />
-            <button aria-label="Send" className="shrink-0 cursor-pointer rounded-full px-5 font-semibold disabled:opacity-40" style={{ background: color, color: ink }} disabled={ended}>Send</button>
+          <form onSubmit={send} className="flex gap-2 px-3">
+            <input className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-base" value={text} onChange={(e) => setText(e.target.value)} maxLength={500} disabled={ended} placeholder="Type a message…" aria-label="Message" />
+            <button className="shrink-0 cursor-pointer rounded-full px-4 font-semibold disabled:opacity-40" style={{ background: color, color: ink }} disabled={ended}>Send</button>
           </form>
-          <div className="p-3 text-center">
-            {!ended && <button className="cursor-pointer text-xs text-stone-500 underline" onClick={report}>Report and block</button>}
+          <div className="py-1.5 text-center">
+            {!ended && <button className="cursor-pointer text-[11px] text-stone-500 underline" onClick={report}>Report and block</button>}
           </div>
         </section>
       )}
