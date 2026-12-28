@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const OPENING = new Date("2026-12-29T18:00:00+01:00").getTime();
+const OPENING = new Date("2027-01-01T00:00:00+01:00").getTime();
 const DOORS = [["#3f2c78", "JENNIE"], ["#9b0b25", "RUBY"], ["#93a58a", "JANE"], ["#e8c96f", "KIM"]];
 
 export default function Gate({ children }) {
@@ -25,7 +25,7 @@ export default function Gate({ children }) {
       <div>
         <p className="mb-3 text-xs font-bold tracking-[0.35em] text-[#9b0b25]">COMING SOON</p>
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">JENNIE BIRTHDAY CHAT 🎂</h1>
-        <p className="mt-3 text-stone-600">Four doors. One stranger. Same love for our girl.</p>
+      
       </div>
 
       <div className="flex gap-3 sm:gap-5">
