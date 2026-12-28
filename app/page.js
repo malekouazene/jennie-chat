@@ -96,7 +96,7 @@ export default function Home() {
 
   return (
     <main className={room ? "mx-auto flex h-dvh max-w-3xl flex-col px-3 py-2" : "mx-auto max-w-5xl px-4 py-4 sm:py-10"}>
-                <h1 className={room ? "text-left text-xs font-bold text-stone-500" : "text-2xl font-extrabold tracking-tight sm:text-4xl"}>JENNIE BIRTHDAY CHAT{room ? " made by CIA" : " 🎂"}</h1>
+                <h1 className={room ? "text-left text-xs font-bold text-stone-500" : "text-2xl font-extrabold tracking-tight sm:text-4xl"}>JENNIE BIRTHDAY CHAT{room ? "  MADE BY CIA" : " 🎂"}</h1>
       <p role="alert" className={room ? "text-sm text-red-700" : "min-h-6 text-sm text-red-700"}>{error}</p>
 
       {!door && (<>
